@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: basa-v15-backend-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: basa-v15-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        value: https://audit-intelligence-usa.com,https://www.audit-intelligence-usa.com,http://localhost:8501
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  - type: web
+    name: basa-v15-streamlit-app
+    runtime: python
+    plan: starter
+    rootDir: streamlit_app
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.enableCORS false
+    envVars:
+      - key: API_BASE_URL
+        value: https://basa-v7-1.onrender.com
+      - key: PUBLIC_FRONTEND_URL
+        value: https://audit-intelligence-usa.com
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+databases:
+  - name: basa-v15-db
+    plan: starter
+    databaseName: basa_audit_v15
+    user: basa_admin
