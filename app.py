@@ -337,11 +337,9 @@ def construir_plantilla_docx_anonimizada(
         doc.add_paragraph(
             anonimizador.anonimizar(
                 "1. Antecedentes y Habilitación: Fiscalización ejecutada conforme al plan anual y mandato "
-                "institucional, aplicando procedimientos de auditoría de cumplimiento y forense.
-"
+                "institucional, aplicando procedimientos de auditoría de cumplimiento y forense.\n"
                 "2. Objetivo General: Verificar la legalidad, control interno, veracidad documental, recepción "
-                "real de bienes/servicios y correcta ejecución presupuestaria y financiera.
-"
+                "real de bienes/servicios y correcta ejecución presupuestaria y financiera.\n"
                 "3. Alcance y Metodología: Revisión integral de expedientes físicos digitalizados, registros "
                 "contables, cruces cronológicos, confirmaciones externas y análisis de riesgos."
             )
