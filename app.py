@@ -1,4 +1,4 @@
-code = '''"""
+"""
 BASA V15 — Suite Integral de Auditoría Forense, Control Público y Gestión de Calidad (Producción)
 Autor: Lic. Pedro Baldera | Firma: Baldera Santos y Asociados, SRL (BASA)
 Correo oficial: licpedrobaldera@gmail.com
@@ -109,10 +109,10 @@ def calcular_sha256_archivo_chunks(ruta: Path, tam_chunk: int = 8 * 1024 * 1024)
 # 3. ANONIMIZACIÓN FORENSE (100%)
 # ==============================================================================
 class AnonimizadorForense:
-    PATRON_CEDULA = re.compile(r"\b\d{3}-?\d{7}-?\d\b")
-    PATRON_RNC = re.compile(r"\b(?:1|4|5)\d{8}\b|\b\d{3}-\d{5}-\d\b")
-    PATRON_TELEFONO = re.compile(r"\b(?:\+1[-\s]?)?(?:809|829|849)[-\s]?\d{3}[-\s]?\d{4}\b")
-    PATRON_CUENTA = re.compile(r"\b\d{10,20}\b")
+    PATRON_CEDULA = re.compile(r"\d{3}-?\d{7}-?\d")
+    PATRON_RNC = re.compile(r"(?:1|4|5)\d{8}|\d{3}-\d{5}-\d")
+    PATRON_TELEFONO = re.compile(r"(?:\+1[-\s]?)?(?:809|829|849)[-\s]?\d{3}[-\s]?\d{4}")
+    PATRON_CUENTA = re.compile(r"\d{10,20}")
 
     def __init__(self, terminos_reservados: list[str] | None = None) -> None:
         self.terminos_reservados = [
@@ -470,7 +470,8 @@ with st.sidebar:
     anon_activa = st.toggle("Anonimización 100 % en Pantalla", value=True)
     raw_terms = st.text_area(
         "Nombres / Entidades a Enmascarar (1 por línea)",
-        value="\n".join(st.session_state.terminos_reservados),
+        value="
+".join(st.session_state.terminos_reservados),
         height=95,
     )
     st.session_state.terminos_reservados = [x.strip() for x in raw_terms.splitlines() if x.strip()]
@@ -761,7 +762,8 @@ with tabs[3]:
             )
             crit = st.text_area(
                 "Criterios Normativos (uno por línea)",
-                value="Ley núm. 18-24 / Ley núm. 10-07 / Ley núm. 340-06\nISSAI 400 / COSO / ISO 19011:2018",
+                value="Ley núm. 18-24 / Ley núm. 10-07 / Ley núm. 340-06
+ISSAI 400 / COSO / ISO 19011:2018",
                 height=70,
             )
             causa = st.text_area(
@@ -781,7 +783,9 @@ with tabs[3]:
 
             procs = st.text_area(
                 "Procedimientos Aplicados (uno por línea)",
-                value="Cruce documental y cronológico.\nValidación de soportes y hash SHA-256.\nEvaluación de controles internos.",
+                value="Cruce documental y cronológico.
+Validación de soportes y hash SHA-256.
+Evaluación de controles internos.",
                 height=70,
             )
             resp = st.text_area("Respuesta / Descargo del Incumbente", value="Pendiente de descargo formal.", height=60)
@@ -855,7 +859,8 @@ with tabs[3]:
                 ed_tit = st.text_input("Título", value=h_edit.titulo)
                 ed_area = st.text_input("Área / Proceso", value=h_edit.proceso_area)
                 ed_cond = st.text_area("Condición / Hechos", value=h_edit.condicion_hechos, height=85)
-                ed_crit = st.text_area("Criterios Normativos (uno por línea)", value="\n".join(h_edit.criterio_normativo), height=75)
+                ed_crit = st.text_area("Criterios Normativos (uno por línea)", value="
+".join(h_edit.criterio_normativo), height=75)
                 ed_causa = st.text_area("Causa Raíz", value=h_edit.causa_raiz_detectada, height=75)
                 ed_efecto = st.text_area("Efecto / Riesgo", value=h_edit.efecto_riesgo, height=70)
                 ed_resp = st.text_area("Respuesta / Descargo", value=h_edit.respuesta_incumbente, height=65)
@@ -915,9 +920,3 @@ with tabs[3]:
                     )
                     st.success(f"Hallazgo '{eliminado_cod}' eliminado del expediente de '{st.session_state.empresa_activa}'.")
                     st.rerun()
-'''
-
-with open("app.py", "w", encoding="utf-8") as f:
-    f.write(code)
-
-print("Generado app.py de producción")
